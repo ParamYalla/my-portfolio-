@@ -1,9 +1,8 @@
 const text = [
-  "Web Developer",
-  "Cloud & Networking Enthusiast",
-  "testing",
-  "Tech Support Engineer",
-
+  "Jr. Technical Associate",
+  "Tech & Application Support Engineer",
+  "Cloud & Networking Engineer",
+  "Full-Stack Web Developer",
 ];
 
 let index = 0;
@@ -11,6 +10,7 @@ let charIndex = 0;
 const typingElement = document.getElementById("typing");
 
 function typeEffect() {
+  if (!typingElement) return;
   if (charIndex < text[index].length) {
     typingElement.textContent += text[index].charAt(charIndex);
     charIndex++;
@@ -21,6 +21,7 @@ function typeEffect() {
 }
 
 function eraseEffect() {
+  if (!typingElement) return;
   if (charIndex > 0) {
     typingElement.textContent = text[index].substring(0, charIndex - 1);
     charIndex--;
@@ -72,7 +73,7 @@ document.addEventListener(
     }
 
     // Disable Ctrl+U (View Source)
-    if (e.ctrlKey && e.key === "u") {
+    if (e.ctrlKey && e.key.toLowerCase() === "u") {
       e.preventDefault();
       return false;
     }
@@ -125,5 +126,4 @@ document.addEventListener(
   },
   false,
 );
-
-
+```[cite: 2]
